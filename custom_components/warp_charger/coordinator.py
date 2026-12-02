@@ -40,6 +40,8 @@ from .const import (
     T_BOOST_MODE,
     T_BUTTON_STATE,
     T_CHARGE_MODE,
+    T_CM_CHARGE_MODES,
+    T_CM_CONFIG,
     T_CURRENT_CHARGE,
     T_ETHERNET_STATE,
     T_EV_STATE,
@@ -207,6 +209,20 @@ class WarpData:
     def supported_charge_modes(self) -> list[int]:
         """Charge modes the charger currently offers."""
         return [int(m) for m in _list(self.cache.get(T_SUPPORTED_MODES))]
+
+    @property
+    def charger_charge_modes(self) -> list[int]:
+        """Charge mode of each charger controlled by the load manager."""
+        return [int(m) for m in _list(self.cache.get(T_CM_CHARGE_MODES))]
+
+    def charger_name(self, index: int) -> str:
+        """Display name of a controlled charger, as set in the load manager."""
+        chargers = _list(_dict(self.cache.get(T_CM_CONFIG)).get("chargers"))
+        if index < len(chargers):
+            name = _dict(chargers[index]).get("name")
+            if name:
+                return str(name)
+        return f"#{index + 1}"
 
     @property
     def external_enabled(self) -> bool:

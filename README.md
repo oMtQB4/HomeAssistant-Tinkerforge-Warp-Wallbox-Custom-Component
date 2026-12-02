@@ -24,6 +24,9 @@ they are enabled in the WARP web interface.
 
 - **Push updates** via the charger's WebSocket (`/ws`) with HTTP polling as fallback (`iot_class: local_push`).
 - **Charge mode** select (Fast / Off / PV / Min + PV / Eco …) — options follow what the charger currently supports.
+- On a load manager, one **Charge mode *&lt;charger&gt;*** select per controlled charger in addition to the load manager's
+  own mode. The load manager's mode is applied to all chargers when you change it, but each charger falls back to
+  its default mode once the vehicle is unplugged, so the per-charger select shows what the charger actually uses.
 - Sensors: charger state, power, energy (energy-dashboard ready), session energy/duration/user, last session,
   per-phase current/voltage/power, frequency, grid power, available power, vehicle name and SoC (WARP4/ISO 15118),
   charge-limit targets, diagnostics (uptime, error state, DC fault, network, NTP).
