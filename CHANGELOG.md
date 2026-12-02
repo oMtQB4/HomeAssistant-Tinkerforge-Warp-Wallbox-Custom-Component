@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 (2026-12-02)
+
+- Charge mode select per charger controlled by the load manager. The load manager's own
+  mode is applied to all chargers, but each charger returns to its default mode when the
+  vehicle is unplugged; the new select shows the mode the charger actually uses.
+- README: example automation uses a real device id instead of blueprint syntax
+
 ## 2.0.2 (2026-10-21)
 
 - Config flow no longer pre-fills the host field
