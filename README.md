@@ -100,6 +100,10 @@ triggers:
 actions:
   - action: warp_charger.set_charge_mode
     data:
-      device_id: !input charger
+      device_id: 0123456789abcdef0123456789abcdef
       mode: fast
 ```
+
+Replace the `device_id` with the id of your charger. The easiest way is to build the action in the automation
+editor and pick the charger there; *Edit in YAML* then shows the id. Alternatively, open the device page under
+*Settings → Devices & services*; the id is the last part of the URL.
