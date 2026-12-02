@@ -15,6 +15,7 @@ from .const import (
     REQUEST_TIMEOUT,
     DC_FAULT_RESET_PASSWORD,
     T_CHARGE_MODE,
+    T_CM_CHARGE_MODES,
     T_EV_INJECT_SOC,
     T_EXTERNAL_CURRENT,
     T_FW_CHECK,
@@ -165,6 +166,10 @@ class WarpApi:
     async def set_charge_mode(self, mode: int) -> None:
         """Set the power manager charge mode."""
         await self.put(T_CHARGE_MODE, {"mode": mode})
+
+    async def set_charger_charge_mode(self, index: int, mode: int) -> None:
+        """Set the charge mode of one charger controlled by the load manager."""
+        await self.put(f"{T_CM_CHARGE_MODES}/{index}", mode)
 
     async def set_external_current(self, current_ma: int) -> None:
         """Set the external control current limit in mA."""

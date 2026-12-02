@@ -134,6 +134,9 @@ T_INFO_FEATURES = "info/features"
 T_KEEP_ALIVE = "info/keep_alive"
 T_CHARGE_MODE = "power_manager/charge_mode"
 T_SUPPORTED_MODES = "charge_manager/supported_charge_modes"
+# Per controlled charger, indexed like charge_manager/config "chargers".
+T_CM_CHARGE_MODES = "charge_manager/charge_modes"
+T_CM_CONFIG = "charge_manager/config"
 T_PM_CONFIG = "power_manager/config"
 T_PM_LOW_LEVEL = "power_manager/low_level_state"
 T_EVSE_STATE = "evse/state"
@@ -177,6 +180,7 @@ T_REBOOT = "reboot"
 POLL_FAST: tuple[str, ...] = (
     T_CHARGE_MODE,
     T_SUPPORTED_MODES,
+    T_CM_CHARGE_MODES,
     T_EVSE_STATE,
     T_EXTERNAL_CURRENT,
     T_METER_VALUES,
@@ -198,6 +202,7 @@ POLL_SLOW: tuple[str, ...] = (
     T_BOOST_MODE,
     T_EV_WAKEUP,
     T_PM_CONFIG,
+    T_CM_CONFIG,
     T_LIMITS_DEFAULT,
     T_LAST_CHARGES,
     T_USERS_CONFIG,

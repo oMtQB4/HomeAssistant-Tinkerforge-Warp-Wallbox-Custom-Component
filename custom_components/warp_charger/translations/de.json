@@ -218,6 +218,20 @@
           "eco_min_pv": "Eco + Min + PV"
         }
       },
+      "charger_charge_mode": {
+        "name": "Lademodus {charger}",
+        "state": {
+          "fast": "Schnell",
+          "off": "Aus",
+          "pv": "PV",
+          "min_pv": "Min + PV",
+          "min": "Min",
+          "eco": "Eco",
+          "eco_pv": "Eco + PV",
+          "eco_min": "Eco + Min",
+          "eco_min_pv": "Eco + Min + PV"
+        }
+      },
       "duration_limit": {
         "name": "Zeitlimit",
         "state": {

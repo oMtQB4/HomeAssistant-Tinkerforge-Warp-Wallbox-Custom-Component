@@ -15,6 +15,20 @@
           "eco_min_pv": "mdi:leaf"
         }
       },
+      "charger_charge_mode": {
+        "default": "mdi:ev-station",
+        "state": {
+          "fast": "mdi:flash",
+          "off": "mdi:power-off",
+          "pv": "mdi:solar-power",
+          "min_pv": "mdi:solar-power-variant",
+          "min": "mdi:battery-charging-low",
+          "eco": "mdi:leaf",
+          "eco_pv": "mdi:leaf",
+          "eco_min": "mdi:leaf",
+          "eco_min_pv": "mdi:leaf"
+        }
+      },
       "duration_limit": {
         "default": "mdi:timer-outline"
       }
